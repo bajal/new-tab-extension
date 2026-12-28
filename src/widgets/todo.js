@@ -27,10 +27,11 @@ export default {
       });
       const remove = el('button', {
         type: 'button',
-        className: 'todo-remove',
+        className: 'remove',
         textContent: '×',
         ariaLabel: `Delete ${task.text}`,
         onclick: () => {
+          if (!task.done && !confirm(`Delete "${task.text}"? It isn't done yet.`)) return;
           input.focus();
           change((tasks) => tasks.filter((t) => t.id !== task.id));
         },

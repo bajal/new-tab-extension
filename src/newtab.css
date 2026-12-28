@@ -85,6 +85,43 @@ a { color: inherit; }
 .muted { color: var(--muted); font-size: 14px; }
 .muted button { padding: 0; border: 0; background: none; text-decoration: underline; }
 
+/* Shared controls */
+.widget form { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget form input {
+  flex: 1; min-width: 0; padding: 8px 12px;
+  background: transparent; border: 1px solid var(--line); border-radius: 6px;
+}
+.widget form button {
+  padding: 8px 14px; border: 0; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent);
+}
+.widget form .plain { background: none; color: inherit; }
+.remove { flex: none; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); line-height: 1; font-size: 20px; }
+.remove:hover { color: var(--ink); }
+
+/* Bookmarks: a full-width row above the other widgets */
+.widget-bookmarks { grid-column: 1 / -1; height: auto; }
+.widget-bookmarks .widget-body { flex-flow: row wrap; align-items: center; gap: 8px; overflow: visible; }
+.bookmark-list { display: contents; list-style: none; }
+.bookmark-list li {
+  display: flex; align-items: center; max-width: 100%; padding-right: 6px;
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.bookmark-list li:hover { border-color: var(--accent); }
+.bookmark-list a {
+  display: flex; align-items: center; gap: 8px;
+  min-width: 0; max-width: 240px; padding: 7px 4px 7px 10px; text-decoration: none;
+}
+.bookmark-icon { flex: none; width: 18px; height: 18px; border-radius: 3px; object-fit: contain; }
+/* Many site icons are black on transparent, so they need a light tile in the dark theme. */
+img.bookmark-icon { padding: 1px; background: #fff; }
+.bookmark-letter { background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+.bookmark-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bookmark-add { padding: 8px 12px; border: 0; border-radius: 6px; background: none; color: var(--accent); }
+.bookmark-add:hover { text-decoration: underline; }
+.widget .bookmark-form { flex: 1 0 100%; }
+.bookmark-form input { flex-basis: 160px; }
+
 /* Weather */
 .weather-place { color: var(--muted); }
 .weather-now { display: flex; align-items: center; justify-content: space-between; }
@@ -97,22 +134,11 @@ a { color: inherit; }
 
 /* Todo */
 .widget-todo .widget-body { overflow: visible; gap: 12px; }
-.todo-form { display: flex; gap: 8px; }
-.todo-form input {
-  flex: 1; min-width: 0; padding: 8px 12px;
-  background: transparent; border: 1px solid var(--line); border-radius: 6px;
-}
-.todo-form button {
-  padding: 8px 14px; border: 0; border-radius: 6px;
-  background: var(--accent); color: var(--on-accent);
-}
 .todo-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0; list-style: none; }
 .todo-list li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
 .todo-list input { flex: none; width: 16px; height: 16px; margin-top: 4px; accent-color: var(--accent); }
 .todo-list label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .todo-list input:checked + label { color: var(--muted); text-decoration: line-through; }
-.todo-remove { flex: none; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); line-height: 1; font-size: 20px; }
-.todo-remove:hover { color: var(--ink); }
 
 /* Sticky note */
 .widget-note { background: var(--note); color: var(--note-ink); border-radius: 2px 2px 28px 2px; }
