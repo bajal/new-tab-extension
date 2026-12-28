@@ -5,6 +5,7 @@
   "description": "A new tab page with weather, a todo list and a sticky note.",
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "permissions": ["storage"],
+  "host_permissions": ["https://www.bing.com/*"],
   "browser_specific_settings": {
     "gecko": {
       "id": "new-tab-widgets@example.com",

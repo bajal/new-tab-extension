@@ -1,6 +1,9 @@
 import { widgets } from './widgets/index.js';
 import { createStore } from './storage.js';
 import { el } from './dom.js';
+import { showBackground } from './background.js';
+
+showBackground();
 
 const container = document.getElementById('widgets');
 

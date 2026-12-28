@@ -7,6 +7,11 @@ A new tab page for Chrome and Firefox (140+). No build step: both browsers load 
 - Chrome: `chrome://extensions` → Developer mode → Load unpacked → choose `src/`
 - Firefox: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on → choose `src/manifest.json`
 
+## Background
+
+`src/background.js` shows Bing's image of the day, which is why the extension asks for access to
+`www.bing.com`. The feed is unofficial and could change; the page falls back to a plain color.
+
 ## Add a widget
 
 1. Create `src/widgets/clock.js`:
