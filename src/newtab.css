@@ -3,25 +3,26 @@
   --page: #e6ecee;
   --card: #fafcfc;
   --ink: #1d2b32;
-  --muted: #5a6a72;
-  --line: #cdd8dc;
+  --muted: #43525a;
+  --line: rgb(29 43 50 / 35%);
   --accent: #17607a;
   --on-accent: #fff;
   --note: #ffe58a;
   --note-ink: #40350c;
-  --note-muted: #6f5f20;
+  --note-muted: #5a4b12;
+  --widget-opacity: 70%;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #142026;
     --card: #1d2c33;
     --ink: #e4edf0;
-    --muted: #9bb0b9;
-    --line: #34474f;
+    --muted: #bccdd4;
+    --line: rgb(228 237 240 / 35%);
     --accent: #7cc4dc;
     --on-accent: #10222a;
     --note: #e3c65c;
-    --note-muted: #5a4b12;
+    --note-muted: #4a3d0e;
   }
 }
 
@@ -77,7 +78,8 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) var(--widget-opacity), transparent);
+  backdrop-filter: blur(10px);
   border-radius: 10px;
 }
 .widget h2 { font-size: 16px; font-weight: 600; }
@@ -91,6 +93,7 @@ a { color: inherit; }
   flex: 1; min-width: 0; padding: 8px 12px;
   background: transparent; border: 1px solid var(--line); border-radius: 6px;
 }
+.widget form input::placeholder { color: var(--muted); opacity: 1; }
 .widget form button {
   padding: 8px 14px; border: 0; border-radius: 6px;
   background: var(--accent); color: var(--on-accent);
@@ -141,7 +144,7 @@ img.bookmark-icon { padding: 1px; background: #fff; }
 .todo-list input:checked + label { color: var(--muted); text-decoration: line-through; }
 
 /* Sticky note */
-.widget-note { background: var(--note); color: var(--note-ink); border-radius: 2px 2px 28px 2px; }
+.widget-note { background: color-mix(in srgb, var(--note) var(--widget-opacity), transparent); color: var(--note-ink); border-radius: 2px 2px 28px 2px; }
 .widget-note textarea { flex: 1; width: 100%; padding: 0; border: 0; outline: 0; resize: none; background: transparent; }
 .widget-note textarea::placeholder { color: var(--note-muted); opacity: 1; }
 .widget-note:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
